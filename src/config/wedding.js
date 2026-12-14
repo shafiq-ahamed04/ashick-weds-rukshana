@@ -24,6 +24,7 @@ export const wedding = {
       venue: "Vasantha Mahal",
       city: "Namakkal, Tamil Nadu",
       mapQuery: "Vasantha Mahal Namakkal",
+      mapUrl: "https://maps.app.goo.gl/aEpvsURFELHhNSST9",
       label: "THE WALIMA",
       kicker: "A FEAST OF JOY AND BLESSINGS",
       blurb: "Join us as we celebrate with food, family and prayers for our new beginning."
@@ -214,8 +215,9 @@ export function getHeroEventDateString(eventKey = 'nikah') {
 }
 
 /**
- * Generates Google Maps URL from a query string using strictly mapQuery
+ * Generates Google Maps URL from an explicit mapUrl or a query string
  */
-export function getGoogleMapsUrl(mapQuery) {
+export function getGoogleMapsUrl(mapQuery, mapUrl) {
+  if (mapUrl) return mapUrl;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 }

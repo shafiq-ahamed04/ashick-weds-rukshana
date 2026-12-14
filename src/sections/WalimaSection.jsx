@@ -16,7 +16,7 @@ export default function WalimaSection() {
 
   const walima = wedding.events.walima;
   const fullDateLine = getFullEventDateLine('walima');
-  const mapsUrl = getGoogleMapsUrl(walima.mapQuery);
+  const mapsUrl = getGoogleMapsUrl(walima.mapQuery, walima.mapUrl);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
